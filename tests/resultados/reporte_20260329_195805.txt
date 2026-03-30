@@ -1,0 +1,147 @@
+============================================================
+  REPORTE DE PRUEBAS – SISTEMA DE RUTAS TRANSMILENIO
+============================================================
+  Fecha y hora : 2026-03-29 19:58:05
+  Total pruebas: 21
+  Pasaron      : 21
+  Fallaron     : 0
+  Tiempo total : 1.7 ms
+============================================================
+
+  CATEGORÍA: Algoritmo A*  (7/7)
+  ------------------------------------------------------------
+  [✓] B-001
+       Prueba   : Misma estación → 0 min, 0 transbordos, 1 estación en la ruta
+       Esperado : (0.0, 0, 1)
+       Obtenido : (0.0, 0, 1)
+       Duración : 0.0 ms
+
+  [✓] B-002
+       Prueba   : Ruta solo por Caracas (Portal Norte → Portal Sur): 56.5 min, 0 transbordos, 18 estaciones
+       Esperado : (56.5, 0, 18)
+       Obtenido : (56.5, 0, 18)
+       Duración : 0.08 ms
+
+  [✓] B-003
+       Prueba   : Ruta con 1 transbordo Caracas→Calle80 (Portal Norte → Portal 80): 58.5 min
+       Esperado : (58.5, 1, 16)
+       Obtenido : (58.5, 1, 16)
+       Duración : 0.04 ms
+
+  [✓] B-004
+       Prueba   : Ruta con 2 transbordos (Portal 80 → Portal Américas): 52.0 min
+       Esperado : (52.0, 2, 9)
+       Obtenido : (52.0, 2, 9)
+       Duración : 0.04 ms
+
+  [✓] B-005
+       Prueba   : Ruta corta misma troncal Calle80 (Portal 80 → Av. Rojas): 10.0 min
+       Esperado : (10.0, 0, 3)
+       Obtenido : (10.0, 0, 3)
+       Duración : 0.01 ms
+
+  [✓] B-006
+       Prueba   : Ruta con 2 transbordos vía NQS (Portal Norte → Portal El Dorado): 56.5 min
+       Esperado : (56.5, 2, 15)
+       Obtenido : (56.5, 2, 15)
+       Duración : 0.04 ms
+
+  [✓] B-007
+       Prueba   : La ruta debe iniciar en el origen y terminar en el destino
+       Esperado : ('Portal Norte', 'Portal 80')
+       Obtenido : ('Portal Norte', 'Portal 80')
+       Duración : 0.04 ms
+
+  CATEGORÍA: Base de Conocimiento  (5/5)
+  ------------------------------------------------------------
+  [✓] A-001
+       Prueba   : La base de conocimiento debe tener exactamente 25 estaciones
+       Esperado : 25
+       Obtenido : 25
+       Duración : 0.0 ms
+
+  [✓] A-002
+       Prueba   : El grafo debe ser bidireccional (misma arista en ambas direcciones)
+       Esperado : True
+       Obtenido : True
+       Duración : 0.02 ms
+
+  [✓] A-003
+       Prueba   : La penalización por transbordo debe ser 5.0 minutos
+       Esperado : 5.0
+       Obtenido : 5.0
+       Duración : 0.0 ms
+
+  [✓] A-004
+       Prueba   : Portal Norte debe existir en la base de conocimiento
+       Esperado : True
+       Obtenido : True
+       Duración : 0.0 ms
+
+  [✓] A-005
+       Prueba   : Una estación inventada no debe existir en la base
+       Esperado : False
+       Obtenido : False
+       Duración : 0.0 ms
+
+  CATEGORÍA: Casos Extremos  (4/4)
+  ------------------------------------------------------------
+  [✓] C-001
+       Prueba   : Estación de origen inexistente → debe retornar None
+       Esperado : True
+       Obtenido : True
+       Duración : 0.0 ms
+
+  [✓] C-002
+       Prueba   : Estación de destino inexistente → debe retornar None
+       Esperado : True
+       Obtenido : True
+       Duración : 0.0 ms
+
+  [✓] C-003
+       Prueba   : Ambas estaciones inexistentes → debe retornar None
+       Esperado : True
+       Obtenido : True
+       Duración : 0.0 ms
+
+  [✓] C-004
+       Prueba   : Cadena vacía como origen → debe retornar None
+       Esperado : True
+       Obtenido : True
+       Duración : 0.0 ms
+
+  CATEGORÍA: Propiedades de IA  (5/5)
+  ------------------------------------------------------------
+  [✓] D-001
+       Prueba   : Todas las estaciones son alcanzables desde Portal Norte
+       Esperado : True
+       Obtenido : True
+       Duración : 0.57 ms
+
+  [✓] D-002
+       Prueba   : Heurística admisible: h(n) ≤ costo_real para todo n hacia Portal Sur
+       Esperado : True
+       Obtenido : True
+       Duración : 0.67 ms
+
+  [✓] D-003
+       Prueba   : Heurística h(n, n) = 0 para cualquier estación consigo misma
+       Esperado : True
+       Obtenido : True
+       Duración : 0.02 ms
+
+  [✓] D-004
+       Prueba   : Grafo simétrico: tiempo(Portal Norte→Sur) == tiempo(Portal Sur→Norte)
+       Esperado : True
+       Obtenido : True
+       Duración : 0.09 ms
+
+  [✓] D-005
+       Prueba   : Grafo simétrico: tiempo(Portal Norte→Portal 80) == tiempo(Portal 80→Portal Norte)
+       Esperado : True
+       Obtenido : True
+       Duración : 0.08 ms
+
+============================================================
+  TODAS LAS PRUEBAS PASARON CORRECTAMENTE.
+============================================================

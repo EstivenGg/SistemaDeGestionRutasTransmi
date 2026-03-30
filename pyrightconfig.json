@@ -1,0 +1,10 @@
+{
+  "include": ["."],
+  "extraPaths": [
+    ".",
+    "c:/Users/ESTIV/OneDrive/Desktop/Transmi"
+  ],
+  "pythonVersion": "3.10",
+  "reportMissingImports": true,
+  "reportMissingModuleSource": false
+}
